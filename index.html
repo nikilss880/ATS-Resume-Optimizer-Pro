@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ResumeIQ — ATS Optimizer</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+</head>
+<body>
+
+  <!-- ambient orbs -->
+  <div class="ambient" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- ════════ HEADER ════════ -->
+  <header class="header">
+    <div class="header-inner">
+
+      <a class="logo" href="#">
+        <div class="logo-mark">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <path d="M3 10 C3 6.13 6.13 3 10 3 C13.87 3 17 6.13 17 10" stroke="url(#lg1)" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M6 13.5 C6 11.57 7.79 10 10 10 C12.21 10 14 11.57 14 13.5" stroke="url(#lg2)" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="10" cy="16.5" r="1.5" fill="url(#lg3)"/>
+            <defs>
+              <linearGradient id="lg1" x1="3" y1="3" x2="17" y2="10" gradientUnits="userSpaceOnUse"><stop stop-color="#6EE7B7"/><stop offset="1" stop-color="#3B82F6"/></linearGradient>
+              <linearGradient id="lg2" x1="6" y1="10" x2="14" y2="14" gradientUnits="userSpaceOnUse"><stop stop-color="#6EE7B7"/><stop offset="1" stop-color="#3B82F6"/></linearGradient>
+              <linearGradient id="lg3" x1="8.5" y1="15" x2="11.5" y2="18" gradientUnits="userSpaceOnUse"><stop stop-color="#6EE7B7"/><stop offset="1" stop-color="#3B82F6"/></linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <span class="logo-name">Resume<strong>IQ</strong></span>
+      </a>
+
+      <div class="header-center">
+        <span class="pill-badge">
+          <span class="pulse-dot"></span>
+          ATS Intelligence Engine
+        </span>
+      </div>
+
+      <div class="header-actions">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="3" stroke="currentColor" stroke-width="1.5"/><path d="M8 1v1.5M8 13.5V15M1 8h1.5M13.5 8H15M3.05 3.05l1.06 1.06M11.89 11.89l1.06 1.06M3.05 12.95l1.06-1.06M11.89 4.11l1.06-1.06" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M13.5 10A6 6 0 016 2.5a6 6 0 100 11 6 6 0 007.5-3.5z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ════════ HERO ════════ -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-eyebrow">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><circle cx="6" cy="6" r="5" stroke="currentColor" stroke-width="1.4"/><path d="M4 6l1.5 1.5L8 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Trusted by 12,000+ job seekers
+      </div>
+      <h1 class="hero-title">
+        Beat every ATS.<br/>
+        <span class="hero-gradient-text">Land more interviews.</span>
+      </h1>
+      <p class="hero-sub">
+        Paste your resume and a job description. Get an instant compatibility score,
+        missing keyword analysis, and AI-powered bullet rewrites in seconds.
+      </p>
+      <div class="hero-stats">
+        <div class="hstat"><strong>3.2×</strong><span>more interviews</span></div>
+        <div class="hstat-div"></div>
+        <div class="hstat"><strong>94%</strong><span>accuracy rate</span></div>
+        <div class="hstat-div"></div>
+        <div class="hstat"><strong>&lt;10s</strong><span>analysis time</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════ MAIN APP ════════ -->
+  <main class="app">
+
+    <!-- ── INPUT GRID ── -->
+    <div class="input-grid">
+
+      <!-- Upload card -->
+      <div class="glass-card upload-card" id="uploadCard">
+        <div class="card-header">
+          <div class="card-step">01</div>
+          <div class="card-title-block">
+            <h2 class="card-title">Upload Resume</h2>
+            <p class="card-sub">PDF format, up to 10 MB</p>
+          </div>
+          <div class="card-icon-badge">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3 13V15h12v-2M9 3v9M6 6l3-3 3 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+        </div>
+
+        <div class="drop-zone" id="dropZone">
+          <input type="file" id="resumeFile" accept=".pdf" hidden />
+          <div class="drop-visual">
+            <div class="drop-rings">
+              <div class="drop-ring r1"></div>
+              <div class="drop-ring r2"></div>
+              <div class="drop-ring r3"></div>
+              <div class="drop-center-icon">
+                <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M11 15V5M7 9l4-4 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              </div>
+            </div>
+          </div>
+          <p class="drop-label">Drop your PDF here</p>
+          <p class="drop-or">or <button class="inline-link" id="browseBtn">browse files</button></p>
+        </div>
+
+        <div class="file-pill" id="filePreview" style="display:none">
+          <div class="file-pill-icon">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 2h7l4 4v9a1 1 0 01-1 1H3a1 1 0 01-1-1V3a1 1 0 011-1z" stroke="currentColor" stroke-width="1.4"/><path d="M10 2v4h4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+          </div>
+          <div class="file-pill-meta">
+            <span class="file-pill-name" id="fileName">resume.pdf</span>
+            <span class="file-pill-size" id="fileSize">–</span>
+          </div>
+          <button class="file-pill-remove" id="removeFile" aria-label="Remove">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+
+        <div class="status-row" id="extractStatus" style="display:none">
+          <div class="spinner-sm"></div>
+          <span>Extracting text…</span>
+        </div>
+        <div class="status-row status-ok" id="extractOk" style="display:none">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7l3.5 3.5L12 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span id="wordCount">Ready</span>
+        </div>
+      </div>
+
+      <!-- Job description card -->
+      <div class="glass-card jd-card">
+        <div class="card-header">
+          <div class="card-step">02</div>
+          <div class="card-title-block">
+            <h2 class="card-title">Job Description</h2>
+            <p class="card-sub">Paste the full posting for best results</p>
+          </div>
+          <div class="card-icon-badge">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="2" y="2" width="14" height="14" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M5 6h8M5 9h6M5 12h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </div>
+        </div>
+        <textarea
+          id="jobDesc"
+          class="jd-area"
+          placeholder="Paste job description here…
+
+Include responsibilities, requirements, and qualifications for the most accurate keyword analysis."
+          spellcheck="false"
+        ></textarea>
+        <div class="jd-footer">
+          <span class="char-count" id="charCount">0 characters</span>
+          <button class="ghost-btn" id="clearJd">Clear</button>
+        </div>
+      </div>
+
+    </div><!-- /input-grid -->
+
+    <!-- ── CTA ── -->
+    <div class="cta-row">
+      <button class="cta-btn" id="analyzeBtn" disabled>
+        <span class="cta-bg"></span>
+        <span class="cta-content">
+          <svg width="17" height="17" viewBox="0 0 17 17" fill="none"><path d="M8.5 1.5l1.96 3.97 4.37.64-3.17 3.09.75 4.36L8.5 11.4l-3.91 2.06.75-4.36L2.17 6.11l4.37-.64L8.5 1.5z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          Analyze My Resume
+        </span>
+      </button>
+      <p class="cta-hint" id="analyzeHint">Upload a resume and add a job description to unlock analysis.</p>
+    </div>
+
+    <!-- ════════ RESULTS ════════ -->
+    <section class="results" id="resultsSection" style="display:none">
+
+      <!-- ── SCORE DASHBOARD ── -->
+      <div class="score-dashboard">
+
+        <!-- Big score meter -->
+        <div class="glass-card meter-card">
+          <div class="meter-wrap">
+            <svg class="meter-svg" viewBox="0 0 200 200">
+              <!-- Outer glow ring -->
+              <circle cx="100" cy="100" r="88" fill="none" stroke="var(--ring-glow)" stroke-width="1" opacity="0.3"/>
+              <!-- Track -->
+              <circle cx="100" cy="100" r="78" fill="none" stroke="var(--ring-track)" stroke-width="12" stroke-linecap="round"
+                stroke-dasharray="367" stroke-dashoffset="0" transform="rotate(135 100 100)"/>
+              <!-- Ticks (decorative) -->
+              <g id="meterTicks" opacity="0.25"></g>
+              <!-- Fill arc -->
+              <circle class="meter-arc" id="meterArc" cx="100" cy="100" r="78"
+                fill="none" stroke="url(#arcGrad)" stroke-width="12" stroke-linecap="round"
+                stroke-dasharray="367" stroke-dashoffset="367"
+                transform="rotate(135 100 100)"/>
+              <!-- Gradient -->
+              <defs>
+                <linearGradient id="arcGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="var(--score-from)"/>
+                  <stop offset="100%" stop-color="var(--score-to)"/>
+                </linearGradient>
+              </defs>
+            </svg>
+            <div class="meter-center">
+              <span class="meter-num" id="scoreNumber">0</span>
+              <span class="meter-pct">%</span>
+              <span class="meter-label" id="scoreLabel">ATS Score</span>
+            </div>
+          </div>
+          <p class="meter-desc" id="scoreDesc">Run an analysis to see your score.</p>
+        </div>
+
+        <!-- Stat cards row -->
+        <div class="stat-cards">
+          <div class="glass-card stat-card" id="statTotal">
+            <div class="stat-icon stat-icon--blue">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5"/><path d="M8 5v3l2 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </div>
+            <span class="stat-value" id="statTotalNum">—</span>
+            <span class="stat-name">JD Keywords</span>
+          </div>
+          <div class="glass-card stat-card" id="statMatched">
+            <div class="stat-icon stat-icon--green">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 8l4 4 8-8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <span class="stat-value" id="statMatchedNum">—</span>
+            <span class="stat-name">Matched</span>
+          </div>
+          <div class="glass-card stat-card" id="statMissing">
+            <div class="stat-icon stat-icon--red">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            </div>
+            <span class="stat-value" id="statMissingNum">—</span>
+            <span class="stat-name">Missing</span>
+          </div>
+          <div class="glass-card stat-card" id="statGrade">
+            <div class="stat-icon stat-icon--amber">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 2l1.6 3.24 3.57.52-2.58 2.51.61 3.56L8 10.25l-3.2 1.58.61-3.56L2.83 5.76l3.57-.52L8 2z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+            </div>
+            <span class="stat-value" id="statGradeNum">—</span>
+            <span class="stat-name">Grade</span>
+          </div>
+        </div>
+
+        <!-- Progress bars card -->
+        <div class="glass-card progress-card">
+          <h3 class="progress-title">Match Breakdown</h3>
+          <div class="progress-rows">
+            <div class="prog-row">
+              <div class="prog-labels">
+                <span>Keywords found</span>
+                <span class="prog-val" id="kwFound">—</span>
+              </div>
+              <div class="prog-track"><div class="prog-fill prog-fill--teal" id="kwBar"></div></div>
+            </div>
+            <div class="prog-row">
+              <div class="prog-labels">
+                <span>Skills matched</span>
+                <span class="prog-val" id="skillFound">—</span>
+              </div>
+              <div class="prog-track"><div class="prog-fill prog-fill--blue" id="skillBar"></div></div>
+            </div>
+            <div class="prog-row">
+              <div class="prog-labels">
+                <span>Overall fit</span>
+                <span class="prog-val" id="fitFound">—</span>
+              </div>
+              <div class="prog-track"><div class="prog-fill prog-fill--purple" id="fitBar"></div></div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /score-dashboard -->
+
+      <!-- ── TABS ── -->
+      <div class="tab-bar">
+        <div class="tab-bar-inner">
+          <button class="tab active" data-tab="keywords">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 4h10M2 7h7M2 10h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            Keywords
+            <span class="tab-count" id="tabKwCount"></span>
+          </button>
+          <button class="tab" data-tab="suggestions">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1l1.56 3.16L12 4.73l-2.5 2.44.59 3.44L7 9l-3.09 1.61.59-3.44L2 4.73l3.44-.57L7 1z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+            Suggestions
+            <span class="tab-count" id="tabSugCount"></span>
+          </button>
+          <button class="tab" data-tab="rewrites">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 11.5l9-9M9.5 2.5l2 2-9 9-2-2 9-9z" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Rewrites
+          </button>
+          <button class="tab" data-tab="resume">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="2" y="1" width="10" height="12" rx="1.5" stroke="currentColor" stroke-width="1.4"/><path d="M4.5 4.5h5M4.5 7h5M4.5 9.5h3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+            Resume
+          </button>
+        </div>
+        <div class="tab-ink" id="tabInk"></div>
+      </div>
+
+      <!-- ── TAB PANELS ── -->
+      <div class="panels">
+
+        <!-- KEYWORDS -->
+        <div class="panel active" id="tab-keywords">
+          <div class="kw-grid">
+            <div class="glass-card kw-col-card">
+              <div class="kw-col-header kw-col-header--green">
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7l3.5 3.5L12 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>Found in Resume</span>
+                <span class="kw-badge kw-badge--green" id="foundCount">0</span>
+              </div>
+              <div class="chips-wrap" id="foundChips"></div>
+            </div>
+            <div class="glass-card kw-col-card">
+              <div class="kw-col-header kw-col-header--red">
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 3l8 8M11 3l-8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                <span>Missing Keywords</span>
+                <span class="kw-badge kw-badge--red" id="missingCount">0</span>
+              </div>
+              <div class="chips-wrap" id="missingChips"></div>
+            </div>
+          </div>
+
+          <div class="glass-card highlight-card">
+            <div class="highlight-header">
+              <span class="highlight-title">Resume Preview with Highlights</span>
+              <span class="highlight-legend">
+                <span class="leg-dot leg-dot--green"></span> matched keywords
+              </span>
+            </div>
+            <div class="highlight-body" id="highlightedResume"></div>
+          </div>
+        </div>
+
+        <!-- SUGGESTIONS -->
+        <div class="panel" id="tab-suggestions">
+          <div class="sug-list" id="suggestionsList"></div>
+        </div>
+
+        <!-- REWRITES -->
+        <div class="panel" id="tab-rewrites">
+          <div class="glass-card rewrite-intro">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 1.5l2.02 4.1 4.52.66-3.27 3.19.77 4.5L9 11.72l-4.04 2.13.77-4.5L2.46 6.26l4.52-.66L9 1.5z" stroke="var(--accent-teal)" stroke-width="1.5" stroke-linejoin="round"/></svg>
+            <p>AI-detected weak bullet points from your resume, rewritten with stronger action verbs and quantifiable impact tailored to this role.</p>
+          </div>
+          <div class="rewrite-list" id="rewritesList"></div>
+        </div>
+
+        <!-- RESUME TEXT -->
+        <div class="panel" id="tab-resume">
+          <div class="glass-card">
+            <div class="resume-toolbar">
+              <span class="resume-toolbar-label">Extracted Resume Text</span>
+              <button class="ghost-btn" id="copyResumeBtn">
+                <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><rect x="1" y="4" width="8" height="8" rx="1" stroke="currentColor" stroke-width="1.3"/><path d="M4 4V3a1 1 0 011-1h5a1 1 0 011 1v5a1 1 0 01-1 1h-1" stroke="currentColor" stroke-width="1.3"/></svg>
+                Copy
+              </button>
+            </div>
+            <div class="resume-raw" id="resumeRaw"></div>
+          </div>
+        </div>
+
+      </div><!-- /panels -->
+
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span class="footer-logo">Resume<strong>IQ</strong></span>
+      <span class="footer-sep">·</span>
+      <span>Analysis runs entirely in your browser. No data is stored.</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    // Theme toggle
+    const themeBtn = document.getElementById('themeToggle');
+    themeBtn.addEventListener('click', () => {
+      const html = document.documentElement;
+      html.dataset.theme = html.dataset.theme === 'dark' ? 'light' : 'dark';
+    });
+
+    // Copy resume text button
+    document.addEventListener('DOMContentLoaded', () => {
+      const copyBtn = document.getElementById('copyResumeBtn');
+      if (copyBtn) {
+        copyBtn.addEventListener('click', () => {
+          const raw = document.getElementById('resumeRaw');
+          if (!raw || !raw.textContent) return;
+          navigator.clipboard.writeText(raw.textContent).then(() => {
+            copyBtn.textContent = '✓ Copied';
+            setTimeout(() => { copyBtn.innerHTML = '<svg width="13" height="13" viewBox="0 0 13 13" fill="none"><rect x="1" y="4" width="8" height="8" rx="1" stroke="currentColor" stroke-width="1.3"/><path d="M4 4V3a1 1 0 011-1h5a1 1 0 011 1v5a1 1 0 01-1 1h-1" stroke="currentColor" stroke-width="1.3"/></svg> Copy'; }, 2000);
+          });
+        });
+      }
+    });
+
+    // Animated ticks on SVG meter
+    (function buildTicks() {
+      const g = document.getElementById('meterTicks');
+      if (!g) return;
+      const total = 30, r = 88, cx = 100, cy = 100, startAngle = 135, sweep = 270;
+      for (let i = 0; i <= total; i++) {
+        const angle = startAngle + (sweep / total) * i;
+        const rad = (angle * Math.PI) / 180;
+        const inner = r - 6, outer = r + 2;
+        const x1 = cx + inner * Math.cos(rad), y1 = cy + inner * Math.sin(rad);
+        const x2 = cx + outer * Math.cos(rad), y2 = cy + outer * Math.sin(rad);
+        const line = document.createElementNS('http://www.w3.org/2000/svg','line');
+        line.setAttribute('x1', x1); line.setAttribute('y1', y1);
+        line.setAttribute('x2', x2); line.setAttribute('y2', y2);
+        line.setAttribute('stroke', 'currentColor');
+        line.setAttribute('stroke-width', i % 5 === 0 ? '1.5' : '0.75');
+        g.appendChild(line);
+      }
+    })();
+
+    // Animated tab ink bar
+    function updateInk(btn) {
+      const ink = document.getElementById('tabInk');
+      if (!ink || !btn) return;
+      const barRect = btn.closest('.tab-bar-inner').getBoundingClientRect();
+      const btnRect = btn.getBoundingClientRect();
+      ink.style.left  = (btnRect.left - barRect.left) + 'px';
+      ink.style.width = btnRect.width + 'px';
+    }
+    document.querySelectorAll('.tab').forEach(btn => {
+      btn.addEventListener('click', () => updateInk(btn));
+    });
+    window.addEventListener('load', () => {
+      updateInk(document.querySelector('.tab.active'));
+    });
+  </script>
+</body>
+</html>
